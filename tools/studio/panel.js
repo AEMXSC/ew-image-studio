@@ -606,7 +606,11 @@ export function mountPanel(root, {
         if (ok && kind === 'file') { trackDrop(dropName, item); return; }
         if (ok) { flash('success', 'Image added to the page.'); return; }
         const where = kind === 'html' ? 'between content on the page' : 'on an image on the page to replace it';
-        if (error === 'invalid-target') flash('error', `Drop it ${where}, or use Insert.`);
+        // Workspace looks only at the topmost element under the pointer, so an image under text or
+        // a shaded overlay (most heroes) can't take a drop. Replace selected goes by the cursor.
+        if (error === 'invalid-target' && kind === 'file' && caps.replace) {
+          flash('error', 'No image under the pointer. Images under text or a shaded overlay, as in most heroes, can\'t take a drop: click the block\'s text, then use Replace selected.');
+        } else if (error === 'invalid-target') flash('error', `Drop it ${where}, or use Insert.`);
         else if (error === 'invalid-drag-data') flash('warn', 'That image is still loading. Try again in a moment.');
         else if (error !== 'cancelled') flash('error', `The image couldn't be dropped there (${error}).`);
       },

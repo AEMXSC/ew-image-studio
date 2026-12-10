@@ -219,6 +219,11 @@ fork, and use `https://v1--{repo}--{owner}.aem.page/tools/studio/studio.html`
   afterwards, but only once the cursor is in that block (a panel can only edit
   the block the cursor is in). **+ Add** and **Insert** reuse the saved image.
   Dragging needs a mouse or touch; **Insert** is the keyboard route.
+- **Dropping the picture onto an image under text or a shaded overlay** (most
+  hero banners) doesn't work. Workspace checks only the topmost element under
+  the pointer, and there that's the overlay or the text, not the image. The
+  panel says so; click the block's text and use **Replace selected** instead,
+  which goes by the cursor and keeps the block's text and links.
 - **Replace selected** inside a block (hero, cards…) sends the block back with
   only that image changed, so its text, links and other images stay; Workspace
   replaces whole blocks, so a lone image would wipe them. If the block has
