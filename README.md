@@ -139,9 +139,11 @@ sample images made with Nano Banana, nothing is sent to Google or saved. Add
 
    | title | path | icon |
    |---|---|---|
-   | Image Studio | `https://main--ew-image-studio--aemxsc.aem.page/tools/studio/studio.html` | `https://main--ew-image-studio--aemxsc.aem.page/tools/studio/icon.svg` |
+   | Image Studio | `https://v1--ew-image-studio--aemxsc.aem.page/tools/studio/studio.html` | `https://v1--ew-image-studio--aemxsc.aem.page/tools/studio/icon.svg` |
 
-   Leave `ref`, `experience` and `format` empty.
+   Leave `ref`, `experience` and `format` empty. The `v1` branch is the
+   [v1.0.0 release](https://github.com/AEMXSC/ew-image-studio/releases/tag/v1.0.0);
+   it moves only when a new 1.x release is tagged, never with ordinary changes to `main`.
 3. Save the config.
 4. Open a page of the site in Workspace and choose **Image Studio** in the
    **Panels** menu under Extensions. Each author pastes their Gemini key once.
@@ -173,11 +175,11 @@ the matching `skills` config row the next time it opens.
 
 ### Run your own copy
 
-The row above loads the code from this repository, so changes here reach your
-authors without review, and the code can read their Gemini key. To review
-updates first, fork this repository, install
+The row above loads the code from this repository's `v1` branch, so a new
+1.x release reaches your authors without your review, and the code can read
+their Gemini key. To review updates first, fork this repository, install
 [AEM Code Sync](https://github.com/apps/aem-code-sync/installations/new) on the
-fork, and use `https://main--{repo}--{owner}.aem.page/tools/studio/studio.html`
+fork, and use `https://v1--{repo}--{owner}.aem.page/tools/studio/studio.html`
 (and `icon.svg`) in the library row. There is no build step.
 
 ## What happens when
