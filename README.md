@@ -127,6 +127,10 @@ sample images made with Nano Banana, nothing is sent to Google or saved. Add
   [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing) for
   rates and free-tier limits.
 
+  Each author needs their own billed Gemini API key. The panel stores it in
+  that author's browser (`localStorage`), not in the site config; see
+  [What data goes where](#what-data-goes-where).
+
 ## Add it to a site
 
 1. Open the site config: `https://da.live/config#/{org}/{site}/`.

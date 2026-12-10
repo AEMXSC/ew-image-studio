@@ -434,7 +434,11 @@ export function mountPanel(root, {
   function insert(item) {
     guard('Inserting', async () => {
       const alt = await altFor(item);
-      actions.sendHTML(imageHtml({ src: item.src, alt }));
+      // Today's SDK posts a plain insert and returns undefined; a host that answers is checked.
+      const result = await actions.sendHTML(imageHtml({ src: item.src, alt }));
+      if (result && !result.ok) {
+        throw new Error(REPLACE_ERRORS[result.error] ?? result.message ?? 'The image couldn\'t be inserted.');
+      }
       flash('success', 'Image inserted at the cursor.');
     });
   }
