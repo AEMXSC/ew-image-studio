@@ -169,9 +169,14 @@ text, only that one image changed in the block, and a question before replacing
 anything. Without it the assistant still gets the prompt; the skill makes it
 more careful.
 
-Add it in the Workspace **Skills** editor (new skill, paste the file), or save
-the file as `/.da/skills/image-studio.md` in the site; the Skills editor adds
-the matching `skills` config row the next time it opens.
+To share it with everyone on a site, add a row for `image-studio` (with the
+contents of [`skills/image-studio.md`](skills/image-studio.md)) to the `skills`
+sheet of the site's DA config, or save it as a skill folder at
+`/.da/skills/image-studio/skill.md` and have a site administrator start one new
+chat on the site (and again after any edit). Individual authors can also upload
+it as a personal skill in the Workspace **Skills** manager. Avoid saving it as a
+loose single file at `/.da/skills/image-studio.md` without a `skills` sheet row:
+the upgraded assistant does not load unlinked single `.md` files.
 
 ### Run your own copy
 
