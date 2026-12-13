@@ -1,4 +1,4 @@
-# Image Studio for Experience Workspace · Google Nano Banana
+# Image Studio for Experience Workspace
 
 A side panel for [Adobe Experience Workspace](https://www.aem.live/docs/ew/developing/apps-plugins)
 that makes and edits images for the page an author is working on, with
@@ -35,13 +35,13 @@ All four images were made with this panel's code and Nano Banana 2.
 - **Choose the model.** Nano Banana or Nano Banana Pro, with the author's own Gemini key. Other
   models plug in through [one adapter](#other-image-models).
 
-## The problem
+## Why use it
 
-Authors get stuck on images. Stock photos look generic, and a small change to
-a photo the site already has ("same shot, but autumn") means a ticket to a
-designer and a wait. Suites like Optimizely and Sitecore now generate images
-inside the CMS. Experience Workspace authors don't have that, and they can't
-choose which model to use.
+Authors can create, refine, and place on-brand images directly while editing a
+page in Experience Workspace, without switching tools or waiting on separate
+asset requests. Reference product shots keep labels and packaging accurate,
+site brand styles keep imagery consistent, and alt text is written and saved
+automatically before publishing.
 
 ## How an author uses it
 
@@ -96,7 +96,7 @@ choose which model to use.
 
    ```text
    Add this image to the page in the Cards block where my cursor is.
-   Image: https://content.da.live/aemxsc/frescopa26/media/studio/card-autumn-house-blend-hazelnut-latte-20261120-025659-1.jpg
+   Image: https://content.da.live/{org}/{site}/media/studio/card-autumn-house-blend-hazelnut-latte-20261120-025659-1.jpg
    Alt text: A bag of Fréscopa Autumn House Blend beside a mug of coffee, hazelnuts and sliced apple on a wooden café table
    If an image is already there, ask me before replacing it. Change nothing else on the page.
    ```
@@ -157,7 +157,7 @@ columns, and a row with key `style`:
 
 | key | value |
 |---|---|
-| style | Warm, natural light; muted autumn colours; real cafés, not studio sets. |
+| style | Warm, natural light; muted autumn colors; real cafés, not studio sets. |
 
 The panel adds it to every prompt. Authors can switch it off per image.
 
@@ -174,9 +174,8 @@ contents of [`skills/image-studio.md`](skills/image-studio.md)) to the `skills`
 sheet of the site's DA config, or save it as a skill folder at
 `/.da/skills/image-studio/skill.md` and have a site administrator start one new
 chat on the site (and again after any edit). Individual authors can also upload
-it as a personal skill in the Workspace **Skills** manager. Avoid saving it as a
-loose single file at `/.da/skills/image-studio.md` without a `skills` sheet row:
-the upgraded assistant does not load unlinked single `.md` files.
+it as a personal skill in the Workspace **Skills** manager. Single unlinked
+`.md` files saved directly in `/.da/skills/` are not loaded automatically.
 
 ### Run your own copy
 
@@ -216,27 +215,21 @@ fork, and use `https://v1--{repo}--{owner}.aem.page/tools/studio/studio.html`
 
 ## Limits
 
-- Gemini may decline prompts or images under Google's policies; the panel says
-  so. Generated images can still get details wrong; check before you publish.
-- Dragging the picture sends the image file, because Workspace replaces an
-  image only when a file is dropped on it. Workspace uploads that file again
-  next to the page, and the drop carries no alt text: **Add alt text** writes it
-  afterwards, but only once the cursor is in that block (a panel can only edit
-  the block the cursor is in). **+ Add** and **Insert** reuse the saved image.
-  Dragging needs a mouse or touch; **Insert** is the keyboard route.
-- **Dropping the picture onto an image under text or a shaded overlay** (most
-  hero banners) doesn't work. Workspace checks only the topmost element under
-  the pointer, and there that's the overlay or the text, not the image. The
-  panel says so; click the block's text and use **Replace selected** instead,
-  which goes by the cursor and keeps the block's text and links.
-- **Replace selected** inside a block (hero, cards…) sends the block back with
-  only that image changed, so its text, links and other images stay; Workspace
-  replaces whole blocks, so a lone image would wipe them. If the block has
-  several images, the panel asks which one.
-- **Replace selected** needs the image selected on the page and a Workspace
-  version that supports replacing; otherwise insert the new image and delete the old one.
-- Images on other hosts than DA or Edge Delivery can't be edited from the page.
-- The Library lists one folder at a time; open subfolders from its **Subfolders** menu.
+- Gemini may decline prompts or images under Google's safety policies; always
+  review generated images for accuracy before publishing.
+- Dragging a picture onto an image replaces it directly (use **Add alt text**
+  afterwards once your cursor is in that block), while **+ Add** and **Insert**
+  include alt text automatically. Use **Insert** for keyboard navigation.
+- Hero overlays or text layered over a photo can intercept pointer drops. Click
+  the block's text and use **Replace selected** instead — it updates only the
+  selected image while preserving surrounding text, links, and sibling images.
+- **Replace selected** requires an image selected in an Experience Workspace
+  host that supports block replacement; otherwise insert the new image and
+  delete the old one.
+- Images hosted outside DA or Edge Delivery Services cannot be edited directly
+  from the page.
+- The Library lists one folder at a time; use the **Subfolders** menu to browse
+  deeper paths.
 
 ## Other image models
 
@@ -254,7 +247,7 @@ the same three methods, passed to `mountPanel` as `modelFactory`:
 
 ```sh
 npm test            # unit tests (node --test), no install needed
-npm install && npm run lint   # ESLint and Stylelint with the adobe-rnd/ew-extensions config
+npm install && npm run lint   # ESLint and Stylelint with the Experience Workspace lint config
 npx @adobe/aem-cli up   # serves the panel at http://localhost:3000
 ```
 
